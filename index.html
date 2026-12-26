@@ -60,6 +60,50 @@ dialog{padding:0;border:1px solid var(--wine);width:min(1080px,94vw);max-height:
 .roots-stage [hidden]{display:none!important}
 .motion-status:empty{display:none}
 
+
+/* In motion — a compact editorial companion to each vision. */
+.motion-overview{display:grid;align-content:center;gap:5px;min-width:125px;padding:0 7px 0 0;color:var(--wine)}
+.motion-overview-label{display:flex;align-items:baseline;justify-content:space-between;gap:9px;font-size:11px;line-height:1.3;white-space:nowrap}
+.motion-overview-label strong{font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.motion-meter{height:3px;background:#682d3d20;overflow:hidden}
+.motion-meter>span{display:block;height:100%;width:0;background:var(--orange);transition:width .22s ease}
+.motion-journal{border-top:1px solid var(--line);margin-top:29px;padding:12px 0 0;color:var(--wine)}
+.motion-journal-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:8px}
+.motion-journal-title{display:flex;align-items:center;gap:6px;font:italic 24px/1.1 var(--serif);letter-spacing:-.035em}
+.motion-journal-title>span{font:14px/1 var(--sans);color:var(--orange)}
+.motion-journal-count{font-size:11px;font-weight:700;letter-spacing:.07em;white-space:nowrap}
+.motion-journal .motion-meter{margin-bottom:9px}
+.motion-step-label{font-size:10px;line-height:1.35;display:block;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#674e56;margin:0 0 2px 31px}
+.motion-step{display:flex;align-items:flex-start;gap:10px;min-height:37px;padding:7px 0;color:var(--ink);font-size:14px;line-height:1.45;cursor:pointer}
+.motion-step>input{appearance:none;display:grid;place-items:center;flex:0 0 20px;width:20px;height:20px;margin:0;border:1px solid var(--wine);border-radius:0;background:transparent;cursor:pointer}
+.motion-step>input:checked{background:var(--lime);color:var(--wine)}
+.motion-step>input:checked:after{content:"✓";font:700 14px/1 var(--sans)}
+.motion-step>input:focus-visible,.motion-journal summary:focus-visible,.motion-journal textarea:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.motion-step>input:checked+span{color:var(--wine);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:var(--rose)}
+.motion-journal details{border-top:1px solid #af909477;margin-top:4px}
+.motion-journal summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:36px;cursor:pointer;font-size:12px;font-weight:700;gap:8px}
+.motion-journal summary::-webkit-details-marker{display:none}
+.motion-journal summary:after{content:"+";font:19px/1 var(--sans);color:var(--orange)}
+.motion-journal details[open] summary:after{content:"−"}
+.motion-journal .motion-more{padding-bottom:7px}
+.motion-note-label{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:11px 0 0}
+.motion-journal textarea{display:block;min-height:60px;max-width:100%;margin:6px 0 0;border:1px solid var(--line);padding:8px 10px;resize:vertical;background:#fffdf9;color:var(--ink);font:14px/1.4 var(--sans);border-radius:0}
+.motion-storage-status{font-size:10px;line-height:1.4;color:#674e56;display:block;margin-top:6px}
+@media(max-width:750px){.motion-journal{margin-top:21px}.motion-step{min-height:42px}.motion-journal summary{min-height:44px}}
+@media(max-width:540px){.motion-overview{min-width:108px;padding-right:2px}.motion-overview-label{font-size:10px;gap:5px}.motion-journal-title{font-size:25px}.motion-step{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.motion-meter>span{transition:none}}
+
+
+/* A little editorial celebration. Same chartreuse as the magazine. */
+.motion-step{position:relative}
+.motion-celebrate{position:absolute;right:3px;bottom:calc(100% - 4px);z-index:6;display:inline-flex;align-items:center;gap:6px;max-width:100%;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(5px) scale(.8) rotate(-4deg);transform-origin:85% 100%;background:var(--lime);color:var(--wine);border:1px solid var(--wine);box-shadow:3px 3px 0 var(--wine);padding:6px 10px;font:800 13px/1.1 var(--sans);letter-spacing:.09em;transition:opacity .15s ease,transform .2s ease}
+.motion-celebrate::before{content:"✦";font-size:14px;line-height:1}
+.motion-step>input:checked~.motion-celebrate.motion-celebrate-pop{animation:motion-did-that 1.85s cubic-bezier(.2,.75,.3,1) both}
+@keyframes motion-did-that{0%{opacity:0;transform:translateY(7px) scale(.35) rotate(-14deg)}17%{opacity:1;transform:translateY(-3px) scale(1.12) rotate(-8deg)}30%,82%{opacity:1;transform:translateY(0) scale(1) rotate(-4deg)}100%{opacity:0;transform:translateY(-7px) scale(.96) rotate(-4deg)}}
+@media(hover:hover) and (pointer:fine){.motion-step:hover>input:checked~.motion-celebrate:not(.motion-celebrate-pop){opacity:1;transform:translateY(0) scale(1) rotate(-4deg)}}
+.motion-step>input:checked:focus-visible~.motion-celebrate:not(.motion-celebrate-pop){opacity:1;transform:translateY(0) scale(1) rotate(-4deg)}
+@media(prefers-reduced-motion:reduce){.motion-celebrate{transition:none;transform:rotate(-4deg)}.motion-step>input:checked~.motion-celebrate.motion-celebrate-pop{animation:motion-did-that-still 1.85s linear both}@keyframes motion-did-that-still{0%,85%{opacity:1;transform:rotate(-4deg)}100%{opacity:0;transform:rotate(-4deg)}}}
+
 </style>
 </head>
 <body>
@@ -84,7 +128,7 @@ dialog{padding:0;border:1px solid var(--wine);width:min(1080px,94vw);max-height:
 </section>
 <section class="issue" id="issue" aria-label="Vision board">
   <div class="section-header">
-    <h2>Vision board</h2><div class="tools"><button class="button primary" id="read-board">Read the magazine</button></div>
+    <h2>Vision board</h2><div class="tools"><div class="motion-overview" aria-label="Overall action progress"><div class="motion-overview-label"><strong>In motion</strong><span id="motion-total" aria-live="polite">0/18 steps</span></div><div class="motion-meter" id="motion-total-meter" role="progressbar" aria-label="Overall action progress" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0"><span></span></div></div><button class="button primary" id="read-board">Read the magazine</button></div>
   </div>
     <div id="board" class="layout" aria-label="Six vision board themes"></div>
 </section>
@@ -112,6 +156,17 @@ dialog{padding:0;border:1px solid var(--wine);width:min(1080px,94vw);max-height:
 <dialog id="spread-dialog" aria-labelledby="spread-title">
 <div class="dialog-shell magazine-shell"><div class="dialog-bar"><button id="prev-spread" class="text-button">Previous</button><span id="position"></span><button id="next-spread" class="text-button">Next</button><button id="close-dialog" class="close" aria-label="Close spread">×</button></div>
 <div class="dialog-grid" id="reader-page"><div class="reader-left"><div id="spread-visual" class="spread-visual"></div><div id="spread-experience"></div></div><div class="spread-copy"><h2 id="spread-title"></h2><p id="spread-scene" class="scene"></p>
+<section id="motion-journal" class="motion-journal" aria-label="In motion: actionable steps">
+  <div class="motion-journal-head"><h3 class="motion-journal-title"><span aria-hidden="true">✳</span> In motion</h3><span id="motion-journal-count" class="motion-journal-count" aria-live="polite">0/3 steps</span></div>
+  <div id="motion-spread-meter" class="motion-meter" role="progressbar" aria-label="This theme's progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span></span></div>
+  <div id="motion-first"></div>
+  <details id="motion-details"><summary>More steps &amp; reflection</summary>
+    <div class="motion-more"><div id="motion-extra"></div>
+      <label class="motion-note-label" for="motion-reflection">A note to myself</label><textarea id="motion-reflection" rows="2" maxlength="1500" placeholder="What moved me forward?" aria-describedby="motion-storage-status"></textarea>
+      <span class="motion-storage-status" id="motion-storage-status">Saved in this browser only.</span>
+    </div>
+  </details>
+</section>
 </div></div></div>
 </dialog>
 <script>
@@ -157,6 +212,7 @@ function open(id){
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;
  if(typeof renderExperience==='function')renderExperience(f);
+ if(typeof renderMotion==='function')renderMotion(f);
 }
 $('#close-dialog').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{const v=$('#spread-visual video');if(v)v.pause();const gif=$('#dance-fallback');if(gif)gif.removeAttribute('src')});
@@ -267,6 +323,72 @@ const envelope=$('#envelope'),paper=$('#letter-paper'),letterPreview=$('#letter-
 function showLetter(on){envelope.setAttribute('aria-expanded',String(on));envelope.classList.toggle('opened',on);paper.hidden=!on;letterPreview.hidden=on;if(on){paper.classList.remove('letter-unfold');void paper.offsetWidth;paper.classList.add('letter-unfold');paper.scrollIntoView({behavior:'smooth',block:'nearest'})}else envelope.focus()}
 envelope.onclick=()=>showLetter(paper.hidden);$('#close-letter').onclick=()=>showLetter(false);
 const hero=$('.hero-frame');hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-b.left)/b.width-.5)*18+'px');hero.style.setProperty('--my',((e.clientY-b.top)/b.height-.5)*18+'px')});hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx','0px');hero.style.setProperty('--my','0px')});
+
+</script>
+<script>
+/* Action steps are a separate enhancement. No information is sent or exported. */
+const motionSteps={
+ design:['Complete my first garment sample.','Finalize my collection lineup.','Launch my first collection.'],
+ dance:['Book my first dance class.','Attend four dance classes.','Learn a new routine.'],
+ scholar:['Establish a weekly study routine.','Finish an assignment ahead of time.','Review my grades after midterms.'],
+ travel:['Choose a solo travel destination.','Plan my trip budget and itinerary.','Book my solo trip.'],
+ muse:['Schedule a creative photoshoot.','Practice three new poses.','Curate my favorite photos.'],
+ free:['Protect time for myself every week.','Say no to one unwanted commitment.','Take one opportunity for myself.']
+};
+const motionStorageKey='brit-2027-in-motion-v1';
+let motionRecords={},motionStorageAvailable=true;
+try{
+ const raw=localStorage.getItem(motionStorageKey);
+ if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object')motionRecords=parsed}
+}catch(e){motionStorageAvailable=false}
+function motionRecord(id){
+ const old=motionRecords[id];
+ if(!old||typeof old!=='object')motionRecords[id]={done:[false,false,false],note:''};
+ const rec=motionRecords[id];
+ if(!Array.isArray(rec.done))rec.done=[];
+ rec.done=Array.from({length:3},(_,i)=>rec.done[i]===true);
+ if(typeof rec.note!=='string')rec.note='';
+ return rec;
+}
+function motionStatus(){const el=$('#motion-storage-status');if(el)el.textContent=motionStorageAvailable?'Saved in this browser only.':'Browser storage unavailable; changes last for this visit.'}
+function saveMotion(){try{localStorage.setItem(motionStorageKey,JSON.stringify(motionRecords));motionStorageAvailable=true}catch(e){motionStorageAvailable=false}motionStatus()}
+function motionMeter(el,n,max){el.setAttribute('aria-valuenow',String(n));el.firstElementChild.style.width=(n/max*100)+'%'}
+function updateMotionProgress(){
+ const total=Object.keys(motionSteps).reduce((sum,id)=>sum+motionRecord(id).done.filter(Boolean).length,0);
+ $('#motion-total').textContent=total+'/18 steps';
+ motionMeter($('#motion-total-meter'),total,18);
+ if(activeId&&motionSteps[activeId]){
+  const n=motionRecord(activeId).done.filter(Boolean).length;
+  $('#motion-journal-count').textContent=n+'/3 steps';
+  motionMeter($('#motion-spread-meter'),n,3);
+ }
+}
+function motionStepRow(id,i){
+ const label=document.createElement('label'),box=document.createElement('input'),words=document.createElement('span'),stamp=document.createElement('span');
+ label.className='motion-step';
+ box.type='checkbox';box.checked=motionRecord(id).done[i];box.id='motion-step-'+id+'-'+i;
+ words.textContent=motionSteps[id][i];
+ stamp.className='motion-celebrate';stamp.textContent='DID THAT ✓';stamp.setAttribute('aria-hidden','true');
+ stamp.addEventListener('animationend',()=>stamp.classList.remove('motion-celebrate-pop'));
+ box.addEventListener('change',()=>{
+  motionRecord(id).done[i]=box.checked;saveMotion();updateMotionProgress();
+  if(box.checked)stamp.classList.add('motion-celebrate-pop');
+  else stamp.classList.remove('motion-celebrate-pop');
+ });
+ label.append(box,words,stamp);return label;
+}
+function renderMotion(f){
+ const id=f.id;
+ if(!motionSteps[id])return;
+ $('#motion-details').open=false;
+ const kicker=document.createElement('span');kicker.className='motion-step-label';kicker.textContent='First move';
+ $('#motion-first').replaceChildren(kicker,motionStepRow(id,0));
+ $('#motion-extra').replaceChildren(motionStepRow(id,1),motionStepRow(id,2));
+ const note=$('#motion-reflection');note.value=motionRecord(id).note;
+ note.oninput=()=>{motionRecord(id).note=note.value;saveMotion()};
+ motionStatus();updateMotionProgress();
+}
+updateMotionProgress();
 
 </script>
 </body>
