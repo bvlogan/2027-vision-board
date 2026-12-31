@@ -1,0 +1,48 @@
+/* Scoped to the new fitting feature only. */
+.fitting{width:100%;max-width:100%;margin:28px auto 0;padding:22px 0 0;border-top:1px solid var(--line);font-family:var(--sans);color:var(--wine);box-sizing:border-box;min-width:0}
+.fitting h3{font:400 clamp(32px,4vw,48px)/1 var(--serif);letter-spacing:-.035em;margin:0 0 7px;color:var(--wine)}
+.fitting .fitting-instruction{margin:12px 0 0;font:14px/1.45 var(--sans);color:var(--ink)}
+.fitting-stage{position:relative;aspect-ratio:1086/1448;overflow:hidden;width:100%;max-width:390px;margin:0 auto;background:var(--pink);isolation:isolate;box-shadow:0 3px 12px #682d3d16}
+.fitting-stage img,.fitting-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+.fitting-stage .fitting-outfit{opacity:0;visibility:hidden}
+.fitting-stage .fitting-outfit.is-current{opacity:1;visibility:visible}
+.fitting-stage .fitting-reveal{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}
+.fitting-stage .fitting-reveal.is-active{display:block}
+.fitting-stage .fitting-pencil{opacity:0;overflow:hidden;stroke:#682d3d;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 1px 1px #fff4d870)}
+.fitting-stage .fitting-pencil.is-drawing{animation:fitting-chalk-fade 2.78s linear both}
+.fitting-stage .fitting-pencil.is-drawing path{stroke-dasharray:1;stroke-dashoffset:1;animation:fitting-draw .38s ease-out both}
+.fitting-stage .fitting-flash{position:absolute;inset:0;background:#fff9ef;opacity:0;pointer-events:none}
+.fitting-stage .fitting-flash.is-flashing{animation:fitting-camera-flash .32s ease-out both}
+@keyframes fitting-draw{to{stroke-dashoffset:0}}
+@keyframes fitting-chalk-fade{0%{opacity:0}5%,79%{opacity:1}100%{opacity:0}}
+@keyframes fitting-camera-flash{0%{opacity:0}17%{opacity:.36}100%{opacity:0}}
+.fitting-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:13px 0 12px;min-width:0}
+.fitting-swatches button{appearance:none;display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);min-width:0;padding:4px 2px 7px;background:#fffaf2;color:var(--wine);touch-action:manipulation;cursor:pointer;font:600 11px/1 var(--sans)}
+.fitting-swatches img{display:block;width:100%;height:clamp(72px,12vw,132px);object-fit:contain;mix-blend-mode:multiply;background:#fffaf2}
+.fitting-swatches span{margin-top:4px;font-size:11px;white-space:nowrap}
+.fitting-swatches button[aria-pressed=true]{border:2px solid var(--orange);padding:3px 1px 6px;background:var(--pink)}
+.fitting-swatches button:focus-visible,.fitting-save:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.fitting-save{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;border:1px solid var(--wine);background:var(--wine);color:var(--paper);font:700 13px var(--sans);cursor:pointer;text-decoration:none;box-sizing:border-box}
+.fitting-save:disabled{opacity:.48;cursor:default}
+.fitting-save svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.fitting-status{font:12px/1.4 var(--sans);min-height:1.4em;margin:9px 0 0;color:var(--wine);text-align:center}
+@media(max-width:750px){.fitting{margin-top:21px;padding-top:19px}.fitting-stage{max-width:100%}.fitting-swatches img{height:106px}.fitting-swatches button{min-height:44px}}
+@media(max-width:360px){.fitting-swatches img{height:85px}.fitting-swatches span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.fitting-stage .fitting-pencil,.fitting-stage .fitting-flash,.fitting-stage .fitting-reveal{display:none!important}}
+.fitting-credit,.magazine-design-credit{font:400 12px/1.5 var(--sans);color:var(--wine);text-align:center;margin:14px 0 0}
+footer.magazine-footer{flex-wrap:wrap}
+footer.magazine-footer>a:nth-child(2){text-decoration:underline;text-underline-offset:4px}
+footer.magazine-footer .magazine-design-credit{flex:0 0 100%;margin:0;padding-top:2px}
+
+/* The Fitting only: a cream mount and neat burgundy stitching outside the portrait. */
+#reader-page .editorial-fitting #the-fitting .fitting-stage {
+  outline: 1px dashed #682d3d;
+  outline-offset: 8px;
+  box-shadow: 0 0 0 14px #fff9ef, 0 7px 20px 13px rgba(104,45,61,.16);
+}
+@media (max-width:750px) {
+  #reader-page .editorial-fitting #the-fitting .fitting-stage {
+    outline-offset: 5px;
+    box-shadow: 0 0 0 9px #fff9ef, 0 5px 13px 8px rgba(104,45,61,.14);
+  }
+}
