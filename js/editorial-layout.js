@@ -71,8 +71,16 @@ function finishBookTurn(){
  bookPage.querySelectorAll('.book-turn-layer').forEach(e=>e.remove());
  bookPage.removeAttribute('aria-busy');bookTurning=false;
 }
+/* The turning paper is a copy, so it carries its finished layout with it. */
+const printProps='display position top right bottom left float clear width height min-width min-height max-width max-height box-sizing margin-top margin-right margin-bottom margin-left padding-top padding-right padding-bottom padding-left grid-template-columns grid-template-rows grid-column-start grid-column-end grid-row-start grid-row-end grid-auto-flow column-gap row-gap flex-direction flex-wrap flex-grow flex-shrink flex-basis order align-items align-content align-self justify-content justify-items justify-self font-family font-size font-weight font-style line-height letter-spacing text-align text-transform text-decoration-line text-indent white-space color background-color background-image background-size background-position background-repeat border-top-width border-right-width border-bottom-width border-left-width border-top-style border-right-style border-bottom-style border-left-style border-top-color border-right-color border-bottom-color border-left-color border-top-left-radius border-top-right-radius border-bottom-left-radius border-bottom-right-radius outline-width outline-style outline-color outline-offset box-shadow opacity visibility overflow-x overflow-y transform transform-origin object-fit object-position aspect-ratio z-index clip-path list-style-type fill stroke stroke-width stroke-dasharray stroke-dashoffset'.split(' ');
+function freezePrint(source,copy){
+ const from=[source,...source.querySelectorAll('*')],to=[copy,...copy.querySelectorAll('*')];
+ const css=from.map(e=>{const cs=getComputedStyle(e);return cs.display==='none'?'display:none!important':printProps.map(k=>k+':'+cs.getPropertyValue(k)).join(';')+';animation:none;transition:none'});
+ to.forEach((e,i)=>e.setAttribute('style',css[i]));
+}
 function printedClone(el){
  const c=el.cloneNode(true);
+ if(el.classList.contains('book-page'))freezePrint(el,c);
  c.setAttribute('aria-hidden','true');c.setAttribute('inert','');
  // Keep clones isolated from live controls; preserve styling via matching classes.
  for(const e of [c,...c.querySelectorAll('[id]')]){if(e.id){e.dataset.printedId=e.id;e.removeAttribute('id')}}
@@ -82,7 +90,13 @@ function printedClone(el){
 }
 function capturePrint(forward,cover=false){
  if(bookReduced())return null;
- if(cover){const hero=document.querySelector('.hero-frame');return hero?{front:printedClone(hero)}:null}
+ if(cover){
+  const hero=document.querySelector('.hero-frame');if(!hero)return null;
+  if(bookMobile())return {front:printedClone(hero)};
+  // A closed magazine has nothing to its left until the cover lands there.
+  const blank=document.createElement('div');blank.className='flip-blank';blank.style.cssText='width:100%;height:100%;background:#e5dbce';
+  return {front:printedClone(hero),stationary:blank};
+ }
  if(bookMobile()){
   const wrap=document.createElement('div');wrap.className='flip-mobile-spread';
   wrap.append(printedClone(bookLeft),printedClone(bookRight));return {front:wrap};
@@ -100,8 +114,7 @@ function animateBookTurn(forward,print){
   sheet.append(front,back);
   if(print.stationary){
    const still=document.createElement('div');still.className='flip-stationary';still.append(print.stationary);stage.append(still);
-   // When the leaf passes the spine, reveal the new left-hand paper under its back.
-   setTimeout(()=>still.remove(),500);
+   // Stays in place until the turning page lands, so the new page never shows twice.
   }
   stage.append(sheet);bookPage.append(stage);
   bookTurning=true;
